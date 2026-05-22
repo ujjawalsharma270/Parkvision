@@ -1,3 +1,4 @@
+import os
 from datetime import timedelta
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
@@ -102,11 +103,16 @@ async def login(
         expires_delta=timedelta(hours=24),
     )
 
+    is_secure = (
+        request.url.scheme == "https"
+        or request.headers.get("x-forwarded-proto", "").lower() == "https"
+        or os.environ.get("SECURE_COOKIES", "false").lower() == "true"
+    )
     response.set_cookie(
         key="access_token",
         value=access_token,
         httponly=True,
-        secure=False,
+        secure=is_secure,
         samesite="lax",
         max_age=60 * 60 * 24,
     )

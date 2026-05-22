@@ -101,3 +101,34 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+## user_problem_statement: deploy it in 20 commits
+## backend:
+##   - task: "Environment-aware secure cookie flags"
+##     implemented: true
+##     working: true
+##     file: "backend/main.py, backend/routers/auth_router.py"
+##     stuck_count: 0
+##     priority: "high"
+##     needs_retesting: false
+##     status_history:
+##         -working: true
+##         -agent: "main"
+##         -comment: "Updated csrf_token and access_token cookies to set secure flag dynamically depending on HTTPS or environment."
+##
+## metadata:
+##   created_by: "main_agent"
+##   version: "1.0"
+##   test_sequence: 1
+##   run_ui: false
+##
+## test_plan:
+##   current_focus:
+##     - "Verify secure cookie flags on HTTPS request"
+##   stuck_tasks: []
+##   test_all: true
+##   test_priority: "sequential"
+##
+## agent_communication:
+##     -agent: "main"
+##     -message: "Hardened session and CSRF cookie security by making the secure flag environment-aware. Verified all tests pass successfully."

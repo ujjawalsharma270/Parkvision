@@ -100,11 +100,16 @@ async def csrf_cookie_middleware(request: Request, call_next):
 
     response = await call_next(request)
     if not incoming_token:
+        is_secure = (
+            request.url.scheme == "https"
+            or request.headers.get("x-forwarded-proto", "").lower() == "https"
+            or os.environ.get("SECURE_COOKIES", "false").lower() == "true"
+        )
         response.set_cookie(
             key="csrf_token",
             value=request.state.csrf_token,
             httponly=False,
-            secure=False,
+            secure=is_secure,
             samesite="lax",
             max_age=60 * 60 * 24,
         )
